@@ -1,0 +1,91 @@
+{
+  "version": 1,
+  "viewports": [
+    {
+      "id": "desktop",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "id": "mobile",
+      "width": 390,
+      "height": 844
+    }
+  ],
+  "maxDiffRatio": 1,
+  "timeoutMs": 2500,
+  "scenarios": [
+    {
+      "id": "clearance-layout",
+      "title": "尺寸试装台：状态标签位置偏移",
+      "steps": [
+        {
+          "type": "goto",
+          "path": "/dashboard.html"
+        },
+        {
+          "type": "assertVisible",
+          "selector": "#plan"
+        },
+        {
+          "type": "assertText",
+          "selector": "#status",
+          "value": "1 项余量提醒"
+        },
+        {
+          "type": "checkpoint",
+          "id": "before",
+          "elements": [
+            {
+              "id": "status",
+              "selector": "#status"
+            },
+            {
+              "id": "apply",
+              "selector": "#roomApply"
+            }
+          ]
+        },
+        {
+          "type": "fill",
+          "selector": "#roomW",
+          "value": "390"
+        },
+        {
+          "type": "click",
+          "selector": "#roomApply"
+        },
+        {
+          "type": "assertText",
+          "selector": "#status",
+          "value": "1 项实体/门口冲突"
+        },
+        {
+          "type": "observeText",
+          "selector": "#issues",
+          "id": "issues"
+        },
+        {
+          "type": "checkpoint",
+          "id": "after",
+          "mask": [
+            "#toast"
+          ],
+          "elements": [
+            {
+              "id": "status",
+              "selector": "#status"
+            },
+            {
+              "id": "apply",
+              "selector": "#roomApply"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "captureSteps": false,
+  "repeat": 2,
+  "domTolerancePx": 2
+}

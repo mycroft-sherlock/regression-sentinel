@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "viewports": [
+    {
+      "id": "desktop",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "id": "mobile",
+      "width": 390,
+      "height": 844
+    }
+  ],
+  "maxDiffRatio": 0.002,
+  "timeoutMs": 2500,
+  "scenarios": [
+    {
+      "id": "clearance",
+      "title": "尺寸试装台：房间缩窄后实体越界",
+      "steps": [
+        {
+          "type": "goto",
+          "path": "/dashboard.html"
+        },
+        {
+          "type": "assertVisible",
+          "selector": "#plan"
+        },
+        {
+          "type": "assertText",
+          "selector": "#status",
+          "value": "1 项余量提醒"
+        },
+        {
+          "type": "checkpoint",
+          "id": "before"
+        },
+        {
+          "type": "fill",
+          "selector": "#roomW",
+          "value": "390"
+        },
+        {
+          "type": "click",
+          "selector": "#roomApply"
+        },
+        {
+          "type": "assertText",
+          "selector": "#status",
+          "value": "1 项实体/门口冲突"
+        },
+        {
+          "type": "observeText",
+          "selector": "#issues",
+          "id": "issues"
+        },
+        {
+          "type": "checkpoint",
+          "id": "after",
+          "mask": [
+            "#toast"
+          ]
+        }
+      ]
+    }
+  ],
+  "captureSteps": true,
+  "repeat": 2
+}

@@ -1,0 +1,137 @@
+{
+  "version": 1,
+  "viewports": [
+    {
+      "id": "desktop",
+      "width": 1120,
+      "height": 750
+    },
+    {
+      "id": "mobile",
+      "width": 390,
+      "height": 820
+    }
+  ],
+  "pixelThreshold": 0.1,
+  "maxDiffRatio": 0.002,
+  "timeoutMs": 2500,
+  "scenarios": [
+    {
+      "id": "checkout",
+      "title": "购物车 / 确认金额与折扣",
+      "steps": [
+        {
+          "type": "goto",
+          "path": "/"
+        },
+        {
+          "type": "assertVisible",
+          "selector": "#cart"
+        },
+        {
+          "type": "fill",
+          "selector": "#qty",
+          "value": "2"
+        },
+        {
+          "type": "click",
+          "selector": "#calculate"
+        },
+        {
+          "type": "assertText",
+          "selector": "#total",
+          "value": "¥ 100.00"
+        },
+        {
+          "type": "observeText",
+          "selector": "#total",
+          "id": "total"
+        },
+        {
+          "type": "checkpoint",
+          "id": "total"
+        },
+        {
+          "type": "click",
+          "selector": "#apply"
+        },
+        {
+          "type": "assertText",
+          "selector": "#total",
+          "value": "¥ 90.00"
+        },
+        {
+          "type": "checkpoint",
+          "id": "discount"
+        }
+      ]
+    },
+    {
+      "id": "settings",
+      "title": "设置 / 保存结果与视觉布局",
+      "steps": [
+        {
+          "type": "goto",
+          "path": "/settings"
+        },
+        {
+          "type": "assertVisible",
+          "selector": "#options"
+        },
+        {
+          "type": "check",
+          "selector": "#compact"
+        },
+        {
+          "type": "click",
+          "selector": "#save"
+        },
+        {
+          "type": "assertText",
+          "selector": "#message",
+          "value": "Preferences saved"
+        },
+        {
+          "type": "observeText",
+          "selector": "#message",
+          "id": "confirmation"
+        },
+        {
+          "type": "checkpoint",
+          "id": "saved",
+          "mask": [
+            "#clock"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "health",
+      "title": "健康页 / 捕获运行期错误",
+      "steps": [
+        {
+          "type": "goto",
+          "path": "/health"
+        },
+        {
+          "type": "assertVisible",
+          "selector": "#health"
+        },
+        {
+          "type": "click",
+          "selector": "#refresh"
+        },
+        {
+          "type": "assertText",
+          "selector": "#status",
+          "value": "Ready"
+        },
+        {
+          "type": "checkpoint",
+          "id": "status"
+        }
+      ]
+    }
+  ],
+  "captureSteps": true
+}

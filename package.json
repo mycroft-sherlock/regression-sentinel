@@ -1,0 +1,23 @@
+{
+  "name": "regression-sentinel",
+  "version": "0.3.0",
+  "private": true,
+  "type": "module",
+  "description": "Reproducible paired local web regression checks with screenshots, assertions and evidence.",
+  "bin": {
+    "regression-sentinel": "./cli.mjs"
+  },
+  "scripts": {
+    "test": "node --test core.test.mjs",
+    "demo": "node demo-run.mjs",
+    "check": "node --check cli.mjs && node --check core.mjs && node --check demo-run.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "playwright": "1.62.1",
+    "pngjs": "7.0.0",
+    "pixelmatch": "7.2.0"
+  }
+}
