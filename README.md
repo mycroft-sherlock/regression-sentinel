@@ -1,5 +1,18 @@
 # 软件回归巡检员 · Regression Sentinel v0.3.0
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE) [![Preview release](https://img.shields.io/badge/release-v0.3.0-blue.svg)](https://github.com/mycroft-sherlock/regression-sentinel/releases/tag/v0.3.0)
+
+**Try in 3 minutes / 三分钟先看真实报告：** Catch a deliberately injected 14 CSS px layout shift even when business assertions pass. 普通业务断言全部通过时，仍检测到故意注入的 14 CSS px 布局偏移。
+
+[快速上手 · Quickstart](QUICKSTART.md) · [Download preview · 下载预览版](https://github.com/mycroft-sherlock/regression-sentinel/releases/tag/v0.3.0) · [Tester feedback · 试用反馈](https://github.com/mycroft-sherlock/regression-sentinel/discussions/1)
+
+[![Watch the bilingual demonstration / 观看真实报告演示](regression-sentinel-demo-cover.png)](https://github.com/mycroft-sherlock/regression-sentinel/raw/refs/heads/main/regression-sentinel-demo.mp4)
+
+[Watch or download the demo video / 观看或下载短片（无声双语字幕）](https://github.com/mycroft-sherlock/regression-sentinel/raw/refs/heads/main/regression-sentinel-demo.mp4)
+
+MIT applies to original project software and documentation as described in [third-party notices](THIRD-PARTY.md). The accepted historical release tag and ZIP remain unchanged. / 原创部分按 MIT 授权，第三方内容遵循原许可；历史标签及已验收 ZIP 不变。
+
+
 **同一套操作，两个版本自动跑。** 针对本机开发/测试网站，不依赖人工逐页截图与核对。比较真实浏览器中的操作结果、截图、控制台异常和运行时错误，生成可离线查看的报告与证据目录。通过后才进入发布流程；退出码也能接入 CI。
 
 **v0.3 新增：** 可指定页面关键元素，检测缺失、重复、角色、禁用标记、可见性与坐标/尺寸退化（默认容差 2 CSS px）。即使截图变化未超阈值，也能触发门禁。每个失败/不稳定分组可导出独立复跑配置，每次完成的套件生成 JUnit XML 供 CI 读取。
